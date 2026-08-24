@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robo da Feira Cientifica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="robot" aria-hidden="true">
+        <div class="antenna"></div>
+        <div class="head">
+          <span class="eye"></span>
+          <span class="eye"></span>
+        </div>
+        <div class="body">
+          <span class="panel"></span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Feira científica</p>
+        <h1 id="titulo">Robô ajudante dos alunos</h1>
+        <p class="subtitle">
+          Converse com o Robô Curioso para receber ideias de projetos, perguntas para investigação e dicas de apresentação.
+        </p>
+      </div>
+    </section>
+
+    <section class="chat-card" aria-label="Chat com o robô">
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="message bot">
+          <strong>Robô Curioso:</strong>
+          Olá! Eu posso ajudar com experimentos, hipóteses, materiais e ensaio da apresentação. Sobre o que você quer conversar?
+        </article>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <label class="sr-only" for="studentInput">Mensagem para o robô</label>
+        <input id="studentInput" type="text" placeholder="Digite sua pergunta..." autocomplete="off" required />
+        <button type="submit">Enviar</button>
+      </form>
+
+      <div class="quick-actions" aria-label="Sugestões rápidas">
+        <button data-question="Preciso de uma ideia de experimento simples">Ideia de experimento</button>
+        <button data-question="Como criar uma hipótese?">Criar hipótese</button>
+        <button data-question="Me ajude a treinar minha apresentação">Treinar apresentação</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

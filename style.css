@@ -1,0 +1,218 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #eef7ff;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text: #172033;
+  --muted: #5f6f89;
+  --bot: #e0f2fe;
+  --student: #dcfce7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #c7d2fe, transparent 32rem), var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.app-shell {
+  width: min(980px, 100%);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero, .chat-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(37, 99, 235, 0.15);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+.robot {
+  display: grid;
+  justify-items: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+.antenna {
+  width: 8px;
+  height: 34px;
+  background: var(--primary);
+  border-radius: 8px;
+  position: relative;
+}
+
+.antenna::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f59e0b;
+  transform: translateX(-50%);
+}
+
+.head, .body {
+  background: linear-gradient(145deg, #60a5fa, #2563eb);
+  border: 5px solid #1e3a8a;
+}
+
+.head {
+  width: 150px;
+  height: 105px;
+  border-radius: 32px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.eye {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: inset 0 -6px #93c5fd;
+}
+
+.body {
+  width: 120px;
+  height: 115px;
+  border-radius: 24px 24px 36px 36px;
+  margin-top: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  width: 48px;
+  height: 34px;
+  border-radius: 10px;
+  background: #bbf7d0;
+  border: 4px solid #166534;
+}
+
+.chat-card { padding: 1rem; }
+
+.messages {
+  height: 360px;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  width: fit-content;
+  max-width: 78%;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  line-height: 1.45;
+}
+
+.message.bot { background: var(--bot); }
+.message.student { background: var(--student); align-self: flex-end; }
+
+.chat-form {
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid #dbeafe;
+  padding: 1rem;
+}
+
+input, button {
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  background: #f8fafc;
+  outline: 2px solid transparent;
+}
+
+input:focus { outline-color: #93c5fd; }
+
+button {
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  padding: 0.85rem 1.1rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.quick-actions button { background: #0f172a; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 720px) {
+  body { padding: 1rem; }
+  .hero { flex-direction: column; text-align: center; }
+  .chat-form { flex-direction: column; }
+  .message { max-width: 92%; }
+}
